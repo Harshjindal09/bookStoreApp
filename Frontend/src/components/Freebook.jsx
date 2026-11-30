@@ -7,12 +7,13 @@ import Slider from "react-slick";
 import axios from "axios";
 
 import Cards from "./Cards";
+import { API_BASE_URL } from "../api/config";
 function Freebook() {
   const [book, setBook] = useState([]);
   useEffect(() => {
     const getBook = async () => {
       try {
-        const res = await axios.get("http://localhost:4001/book");
+        const res = await axios.get(`${API_BASE_URL}/book`);
 
         const data = res.data.filter((data) => data.category === "Free");
         console.log(data);

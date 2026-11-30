@@ -1,0 +1,19 @@
+{
+  "name": "bookstoreapp",
+  "version": "1.0.0",
+  "description": "Full-stack MERN Bookstore Application",
+  "type": "module",
+  "scripts": {
+    "start": "concurrently \"npm run start:backend\" \"npm run start:frontend\"",
+    "start:backend": "cd Backend && node index.js",
+    "start:frontend": "cd Frontend && npm run dev",
+    "build:frontend": "cd Frontend && npm run build",
+    "screenshots": "node capture-screenshots.js",
+    "docker:up": "docker compose up --build",
+    "docker:down": "docker compose down"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "puppeteer-core": "^24.4.0"
+  }
+}
